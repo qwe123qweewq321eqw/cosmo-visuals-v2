@@ -1,6 +1,5 @@
 package dev.cosmo.visuals.core;
 
-import net.minecraft.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -29,7 +28,7 @@ public final class CombatTracker {
 
     public static void onAttack(Entity e) {
         if (!(e instanceof LivingEntity le)) return;
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         if (now - lastHitMs > 3000) combo = 0;
         combo++;
         lastHitMs = now;
@@ -55,7 +54,7 @@ public final class CombatTracker {
 
         if (!killHandled && (target.isDeadOrDying() || target.isRemoved())) {
             killHandled = true;
-            long now = Util.getMillis();
+            long now = System.currentTimeMillis();
             if (now - lastKillMs > 10_000) kills = 0;
             kills++;
             lastKillMs = now;

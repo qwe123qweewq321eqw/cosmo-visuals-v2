@@ -1,7 +1,6 @@
 package dev.cosmo.visuals.fx;
 
 import dev.cosmo.visuals.core.Theme;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -51,7 +50,7 @@ public final class Fx {
     public static ParticleOptions particle(int style, float t, float size) {
         int s = Math.floorMod(style, FIXED.length);
         if (s == 0) {
-            int rgb = Theme.at(Util.getMillis(), t) & 0xFFFFFF;
+            int rgb = Theme.at(System.currentTimeMillis(), t) & 0xFFFFFF;
             return new DustParticleOptions(rgb, Math.max(0.4f, Math.min(2.0f, size)));
         }
         return FIXED[s];

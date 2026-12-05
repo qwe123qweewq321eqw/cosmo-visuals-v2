@@ -8,7 +8,6 @@ import dev.cosmo.visuals.core.Setting;
 import dev.cosmo.visuals.core.Theme;
 import dev.cosmo.visuals.util.Draw;
 import dev.cosmo.visuals.util.Projection;
-import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -90,7 +89,7 @@ public final class CombatModules {
             p.y = t.getY() + t.getBbHeight() + 0.1;
             p.z = t.getZ();
             p.amount = amount;
-            p.born = Util.getMillis();
+            p.born = System.currentTimeMillis();
             p.ox = ThreadLocalRandom.current().nextInt(-14, 15);
             popups.add(p);
             if (popups.size() > 14) popups.remove(0);
@@ -151,7 +150,7 @@ public final class CombatModules {
             r.x = t.getX();
             r.y = t.getY() + t.getBbHeight() * 0.6;
             r.z = t.getZ();
-            r.born = Util.getMillis();
+            r.born = System.currentTimeMillis();
             list.add(r);
             if (list.size() > 6) list.remove(0);
         }
@@ -272,7 +271,7 @@ public final class CombatModules {
         @Override
         public void onKill(LivingEntity t) {
             name = t.getName().getString();
-            born = Util.getMillis();
+            born = System.currentTimeMillis();
         }
 
         @Override

@@ -5,7 +5,6 @@ import dev.cosmo.visuals.core.ModuleManager;
 import dev.cosmo.visuals.core.Setting;
 import dev.cosmo.visuals.core.Theme;
 import dev.cosmo.visuals.util.Draw;
-import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -134,7 +133,7 @@ public class ClickGui extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
 
         graphics.text(this.font, "CATEGORIES", px + 8, py + 26, 0xFF8C8CA8, true);
         graphics.text(this.font, "MODULES", px + 100, py + 26, 0xFF8C8CA8, true);

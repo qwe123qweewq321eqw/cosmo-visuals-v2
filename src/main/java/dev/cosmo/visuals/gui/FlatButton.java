@@ -1,8 +1,6 @@
 package dev.cosmo.visuals.gui;
 
 import dev.cosmo.visuals.core.Theme;
-import dev.cosmo.visuals.util.Draw;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -30,16 +28,18 @@ public class FlatButton extends Button {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+    public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Minecraft mc = Minecraft.getInstance();
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         boolean on = state.getAsBoolean();
         boolean hover = isHovered();
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
         int accent = Theme.at(now, y * 0.002f);
 
-        int bg = on ? Draw.alpha(accent, hover ? 120 : 85) : (hover ? 0xC02A2A48 : 0xA01C1C30);
-        Draw.panel(g, x, y, w, h, bg);
+        // fully opaque: the vanilla button sprite is drawn first and must be covered
+        int base = hover ? 0xFF2A2A48 : 0xFF1C1C30;
+        int bg = on ? Theme.lerp(base, accent, hover ? 0.45f : 0.33f) : base;
+        g.fill(x, y, x + w, y + h, bg);
         if (on) g.fill(x, y + 1, x + 2, y + h - 1, accent);
 
         String s = label.get();

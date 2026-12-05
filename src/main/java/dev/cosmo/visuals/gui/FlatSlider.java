@@ -3,7 +3,6 @@ package dev.cosmo.visuals.gui;
 import dev.cosmo.visuals.core.Setting;
 import dev.cosmo.visuals.core.Theme;
 import dev.cosmo.visuals.util.Draw;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -28,9 +27,9 @@ public class FlatSlider extends AbstractSliderButton {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Minecraft mc = Minecraft.getInstance();
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
         boolean hover = isHovered();
 

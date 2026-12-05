@@ -1,6 +1,5 @@
 package dev.cosmo.visuals.core;
 
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -18,7 +17,7 @@ public final class HudCtx {
         this.partial = partial;
         this.w = mc.getWindow().getGuiScaledWidth();
         this.h = mc.getWindow().getGuiScaledHeight();
-        this.now = Util.getMillis();
+        this.now = System.currentTimeMillis();
     }
 
     public void text(String s, int x, int y, int color) {

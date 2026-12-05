@@ -2,7 +2,6 @@ package dev.cosmo.visuals.gui;
 
 import dev.cosmo.visuals.core.Theme;
 import dev.cosmo.visuals.util.Draw;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -19,7 +18,7 @@ public class PanelWidget extends AbstractWidget {
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Minecraft mc = Minecraft.getInstance();
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
 
         Draw.panel(g, x, y, w, h, 0xE60E0E18);

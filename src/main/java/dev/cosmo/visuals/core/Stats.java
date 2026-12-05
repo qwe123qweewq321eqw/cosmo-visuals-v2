@@ -1,6 +1,5 @@
 package dev.cosmo.visuals.core;
 
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayDeque;
@@ -8,7 +7,7 @@ import java.util.ArrayDeque;
 /** Own FPS and CPS counters (frame based, no dependency on Minecraft internals). */
 public final class Stats {
     private static int frames, fps;
-    private static long windowStart = Util.getMillis();
+    private static long windowStart = System.currentTimeMillis();
     private static boolean attackDown, useDown;
     private static final ArrayDeque<Long> LEFT = new ArrayDeque<>();
     private static final ArrayDeque<Long> RIGHT = new ArrayDeque<>();
@@ -17,7 +16,7 @@ public final class Stats {
 
     /** call once per drawn frame */
     public static void frame(Minecraft mc) {
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         frames++;
         if (now - windowStart >= 1000) {
             fps = frames;
@@ -33,7 +32,7 @@ public final class Stats {
     }
 
     private static int count(ArrayDeque<Long> q) {
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         while (!q.isEmpty() && now - q.peekFirst() > 1000) q.pollFirst();
         return q.size();
     }
